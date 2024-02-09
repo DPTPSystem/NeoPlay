@@ -235,11 +235,11 @@ typedef struct
  */
 typedef struct dio_drv_st
 {
-    dio_if_tst  super;  /**< DIO interface structure */
+    dio_if_tst  	super;  /**< DIO interface structure */
     dio_drv_cfg_tst cfg_st; /**< DIO driver config structure */
 
-    uint16_t cnt_u16; /**< Filter time counter */
-    int16_t        (*init)(struct dio_drv_st *self);
+    uint16_t 		cnt_u16; /**< Filter time counter */
+    int16_t			(*init)(struct dio_drv_st *self);
 } dio_drv_tst;
 
 void init_dio_drv(dio_drv_tst *dio_drv_pst);

@@ -46,7 +46,7 @@ TIM_HandleTypeDef htim6;
 
 /* USER CODE BEGIN PV */
 
-uint16_t timer_1us_u16 = 0;
+uint16_t timer_1us_u32 = 0;
 
 /* USER CODE END PV */
 
@@ -63,7 +63,19 @@ static void MX_TIM6_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+void led_toggle(dio_if_tst *led)
+{
+   static uint8_t i;
+   if(i++ % 2)
+   {
+	   led->set(led, 0);
 
+   }
+   else
+   {
+	   led->set(led, 1);
+   }
+}
 /* USER CODE END 0 */
 
 /**
@@ -119,10 +131,11 @@ int main(void)
   {
 
 	  // 1 uS
-	  if(timer_1us_u16)
+	  if(timer_1us_u32 >= 50000)	//500mS
 	  {
-		  timer_1us_u16 = 0;
-		  HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
+		  timer_1us_u32 = 0;
+//		  HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
+		  led_toggle(led0_out_pst);
 	  }
 
     /* USER CODE END WHILE */
@@ -452,7 +465,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 	// Check which version of the timer triggered this callback and toggle LED
 	if (htim == &htim6 )
 	{
-		timer_1us_u16++;
+		timer_1us_u32++;
 	}
 }
 

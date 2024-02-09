@@ -17,7 +17,7 @@ dio_drv_tst led0_out_st= { .cfg_st = {
                                             .direction_u1       = DIO_OUTPUT,
                                             .mode_u1            = DIO_MODE_NORMAL,
                                             .state_u1           = DIO_STATE_INACTIVE,
-                                            .polarity_u1        = DIO_ACTIVE_HIGH
+                                            .polarity_u1        = DIO_ACTIVE_LOW
                                         }
                         };
 // LED1
@@ -26,7 +26,7 @@ dio_drv_tst led1_out_st= { .cfg_st = {
                                             .direction_u1       = DIO_OUTPUT,
                                             .mode_u1            = DIO_MODE_NORMAL,
                                             .state_u1           = DIO_STATE_INACTIVE,
-                                            .polarity_u1        = DIO_ACTIVE_HIGH
+                                            .polarity_u1        = DIO_ACTIVE_LOW
                                         }
                         };
 

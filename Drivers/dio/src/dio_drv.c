@@ -23,13 +23,13 @@ static uint16_t volatile *const dio_reg_read[DIO_PORTS_NUM] = {
 };
 
 static uint16_t volatile *const dio_reg_write[DIO_PORTS_NUM] = {
-	(uint16_t *)&GPIOA->BSRR,
-	(uint16_t *)&GPIOB->BSRR,
-	(uint16_t *)&GPIOC->BSRR,
-	(uint16_t *)&GPIOD->BSRR,
-	(uint16_t *)&GPIOE->BSRR,
-	(uint16_t *)&GPIOF->BSRR,
-	(uint16_t *)&GPIOG->BSRR
+	(uint16_t *)&GPIOA->ODR,
+	(uint16_t *)&GPIOB->ODR,
+	(uint16_t *)&GPIOC->ODR,
+	(uint16_t *)&GPIOD->ODR,
+	(uint16_t *)&GPIOE->ODR,
+	(uint16_t *)&GPIOF->ODR,
+	(uint16_t *)&GPIOG->ODR
 };
 
 static int16_t dio_drv_init(struct dio_drv_st *self)
