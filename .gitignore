@@ -1,6 +1,11 @@
 # Prerequisites
 *.d
 
+# Generated STM32CubeIDE builds and local debug preferences
+/Debug/
+/Release/
+/.settings/com.st.stm32cube.ide.mcu.sfrview.prefs
+
 # Object files
 *.o
 *.ko

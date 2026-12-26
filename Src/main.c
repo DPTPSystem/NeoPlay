@@ -14,7 +14,6 @@
 #include "main.h"
 #include "fatfs.h"
 #include "usb_device.h"
-#include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -63,19 +62,7 @@ static void MX_TIM6_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-void led_toggle(dio_if_tst *led)
-{
-   static uint8_t i;
-   if(i++ % 2)
-   {
-	   led->set(led, 0);
 
-   }
-   else
-   {
-	   led->set(led, 1);
-   }
-}
 /* USER CODE END 0 */
 
 /**
@@ -122,11 +109,6 @@ int main(void)
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
 
-  // GPIO driver init
-  gpio_init_pins();
-  led0_out_pst->set(led0_out_pst, 0);
-  led1_out_pst->set(led1_out_pst, 0);
-
   while (1)
   {
 
@@ -134,8 +116,7 @@ int main(void)
 	  if(timer_1us_u32 >= 50000)	//500mS
 	  {
 		  timer_1us_u32 = 0;
-//		  HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
-		  led_toggle(led0_out_pst);
+		  HAL_GPIO_TogglePin(LED1_GPIO_Port, LED1_Pin);
 	  }
 
     /* USER CODE END WHILE */
